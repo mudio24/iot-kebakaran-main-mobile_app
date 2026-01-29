@@ -1,0 +1,260 @@
+// About Page Styles
+
+// Header
+ion-toolbar {
+    --background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --color: white;
+
+    ion-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 1.1rem;
+
+        .header-icon {
+            color: #667eea;
+            font-size: 1.4rem;
+        }
+    }
+}
+
+ion-content {
+    --background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+}
+
+.about-container {
+    padding: 24px 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+// App Header
+.app-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 24px 0;
+}
+
+.app-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #ff6b35, #f7931e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(255, 107, 53, 0.4);
+    margin-bottom: 16px;
+
+    ion-icon {
+        font-size: 50px;
+        color: white;
+    }
+}
+
+.app-name {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    text-align: center;
+}
+
+.app-version {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+// Cards
+ion-card {
+    --background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin: 0 0 16px 0;
+    box-shadow: none;
+}
+
+.info-card {
+    ion-card-content {
+        padding: 20px;
+    }
+
+    .description {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+        text-align: center;
+    }
+}
+
+// Section Header
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 4px 8px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    ion-icon {
+        color: #667eea;
+    }
+}
+
+// Features Card
+.features-card {
+    ion-list {
+        background: transparent;
+        padding: 0;
+    }
+
+    ion-item {
+        --background: transparent;
+        --padding-start: 0;
+        --inner-padding-end: 0;
+        --min-height: 64px;
+        margin-bottom: 8px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .feature-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+
+        ion-icon {
+            font-size: 20px;
+            color: white;
+        }
+    }
+
+    ion-label {
+        h3 {
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin: 0 0 4px 0;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin: 0;
+            white-space: normal;
+        }
+    }
+}
+
+// Tech Card
+.tech-card {
+    ion-card-content {
+        padding: 16px;
+    }
+}
+
+.tech-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+
+    ion-chip {
+        --background: rgba(102, 126, 234, 0.15);
+        --color: #667eea;
+        font-weight: 500;
+        font-size: 0.85rem;
+        padding: 8px 16px;
+        border-radius: 20px;
+    }
+}
+
+// Team Card
+.team-card {
+    ion-card-content {
+        padding: 20px;
+    }
+}
+
+.team-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.team-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #00c853 0%, #00a843 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+        font-size: 28px;
+        color: white;
+    }
+}
+
+.team-details {
+    h3 {
+        color: white;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin: 0 0 4px 0;
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.9rem;
+        margin: 0;
+    }
+}
+
+// Footer
+.footer {
+    text-align: center;
+    padding: 32px 0 16px;
+
+    p {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.8rem;
+        margin: 0 0 4px 0;
+
+        &:last-child {
+            margin: 0;
+        }
+    }
+}
+
+// Responsive
+@media (min-width: 768px) {
+    .app-icon {
+        width: 120px;
+        height: 120px;
+
+        ion-icon {
+            font-size: 60px;
+        }
+    }
+
+    .app-name {
+        font-size: 1.8rem;
+    }
+}

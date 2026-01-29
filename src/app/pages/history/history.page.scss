@@ -1,0 +1,256 @@
+// History Page Styles
+
+// Header
+ion-toolbar {
+    --background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --color: white;
+
+    ion-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 1.1rem;
+
+        .header-icon {
+            color: #667eea;
+            font-size: 1.4rem;
+        }
+    }
+}
+
+ion-content {
+    --background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+}
+
+// List Header
+.list-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 20px 8px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    ion-icon {
+        color: #667eea;
+    }
+}
+
+// History List
+.history-list {
+    background: transparent;
+    padding: 0 12px;
+    padding-bottom: 80px; // Space for infinite scroll
+    min-height: 101%;
+    /* Ensure scrollable */
+
+    ion-item {
+        --background: transparent;
+        --border-color: transparent;
+    }
+}
+
+// History Item
+.history-item {
+    --background: rgba(255, 255, 255, 0.03);
+    --border-radius: 16px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+
+    &.danger {
+        background: rgba(255, 23, 68, 0.05);
+        border-color: rgba(255, 23, 68, 0.2);
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+}
+
+// Status Indicator
+.status-indicator {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+
+    ion-icon {
+        font-size: 22px;
+        color: white;
+    }
+
+    &.safe {
+        background: linear-gradient(145deg, #00c853, #00a843);
+        box-shadow: 0 4px 12px rgba(0, 200, 83, 0.3);
+    }
+
+    &.danger {
+        background: linear-gradient(145deg, #ff1744, #d50000);
+        box-shadow: 0 4px 12px rgba(255, 23, 68, 0.3);
+    }
+
+    &.skeleton {
+        background: rgba(255, 255, 255, 0.1);
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+}
+
+// Labels
+ion-label {
+    padding: 12px 0;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+
+    ion-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 8px;
+    }
+
+    ion-note {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.8rem;
+    }
+}
+
+.detail-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+
+    ion-icon {
+        font-size: 14px;
+        color: #667eea;
+    }
+}
+
+// Error Container
+.error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 24px;
+    text-align: center;
+    gap: 12px;
+
+    >ion-icon {
+        font-size: 64px;
+    }
+
+    h3 {
+        margin: 0;
+        color: white;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 280px;
+    }
+
+    ion-button {
+        margin-top: 8px;
+        --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --border-radius: 12px;
+        font-weight: 600;
+    }
+}
+
+// Empty Container
+.empty-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 24px;
+    text-align: center;
+    gap: 12px;
+
+    ion-icon {
+        font-size: 64px;
+        opacity: 0.5;
+    }
+
+    h3 {
+        margin: 0;
+        color: white;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.6);
+    }
+}
+
+// Skeleton
+.skeleton-item {
+    ion-skeleton-text {
+        --background: rgba(255, 255, 255, 0.1);
+        --background-rgb: 255, 255, 255;
+        margin: 4px 0;
+        border-radius: 4px;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+// Infinite Scroll
+ion-infinite-scroll-content {
+    --color: rgba(255, 255, 255, 0.6);
+}
+
+// Responsive
+@media (min-width: 768px) {
+    .history-list {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .list-header {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}

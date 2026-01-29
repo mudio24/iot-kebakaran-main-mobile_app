@@ -1,0 +1,117 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar>
+        <ion-title>
+            <ion-icon name="list-outline" class="header-icon"></ion-icon>
+            Histori Kejadian
+        </ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+    <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+        <ion-refresher-content pullingIcon="refresh" pullingText="Tarik untuk refresh..." refreshingSpinner="circles"
+            refreshingText="Memuat data...">
+        </ion-refresher-content>
+    </ion-refresher>
+
+    <!-- Loading skeletons -->
+    @if (isLoading) {
+    <ion-list class="history-list">
+        @for (item of [1,2,3,4,5]; track item) {
+        <ion-item class="history-item skeleton-item">
+            <div class="status-indicator skeleton" slot="start"></div>
+            <ion-label>
+                <ion-skeleton-text [animated]="true" style="width: 30%"></ion-skeleton-text>
+                <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+                <ion-skeleton-text [animated]="true" style="width: 45%"></ion-skeleton-text>
+            </ion-label>
+        </ion-item>
+        }
+    </ion-list>
+    }
+
+    <!-- Offline/Error State -->
+    @if (!isOnline || (errorMessage && !isLoading && logs.length === 0)) {
+    <div class="error-container">
+        <ion-icon name="cloud-offline" color="warning"></ion-icon>
+        <h3>{{ !isOnline ? 'Koneksi Terputus' : 'Gagal Memuat Data' }}</h3>
+        <p>{{ errorMessage || 'Tidak dapat terhubung ke server' }}</p>
+        <ion-button (click)="retry()">
+            <ion-icon name="refresh" slot="start"></ion-icon>
+            Coba Lagi
+        </ion-button>
+    </div>
+    }
+
+    <!-- Empty State -->
+    @if (!isLoading && logs.length === 0 && !errorMessage) {
+    <div class="empty-container">
+        <ion-icon name="calendar-outline" color="medium"></ion-icon>
+        <h3>Belum Ada Data</h3>
+        <p>Belum ada histori kejadian yang tercatat</p>
+    </div>
+    }
+
+    <!-- List of Logs -->
+    @if (!isLoading && logs.length > 0) {
+    <div class="list-header">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>{{ totalItems > 0 ? totalItems + ' Kejadian Terbaru' : 'Histori Kejadian' }}</span>
+    </div>
+
+    <ion-list class="history-list">
+        @for (log of logs; track trackByFn($index, log)) {
+        <ion-item class="history-item" [class.danger]="!isSafe(log.status)">
+            <!-- Status Indicator -->
+            <div class="status-indicator" [class.safe]="isSafe(log.status)" [class.danger]="!isSafe(log.status)"
+                slot="start">
+                @if (isSafe(log.status)) {
+                <ion-icon name="shield-checkmark"></ion-icon>
+                } @else {
+                <ion-icon name="warning"></ion-icon>
+                }
+            </div>
+
+            <ion-label>
+                <!-- Status Badge -->
+                <div class="status-row">
+                    <ion-badge [color]="isSafe(log.status) ? 'success' : 'danger'" mode="ios">
+                        {{ log.status }}
+                    </ion-badge>
+                    <ion-note>{{ getRelativeTime(log.waktu) }}</ion-note>
+                </div>
+
+                <!-- Details -->
+                <div class="detail-row">
+                    <span class="detail-item">
+                        <ion-icon name="time"></ion-icon>
+                        {{ formatDate(log.waktu) }}
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    @if (log.suhu !== null) {
+                    <span class="detail-item">
+                        <ion-icon name="flame"></ion-icon>
+                        {{ formatFlameStatus(log.suhu) }}
+                    </span>
+                    }
+                    @if (log.lokasi) {
+                    <span class="detail-item">
+                        <ion-icon name="location"></ion-icon>
+                        {{ log.lokasi }}
+                    </span>
+                    }
+                </div>
+            </ion-label>
+        </ion-item>
+        }
+    </ion-list>
+
+    <!-- Infinite Scroll -->
+    <ion-infinite-scroll (ionInfinite)="loadMore($any($event))">
+        <ion-infinite-scroll-content loadingSpinner="circles" loadingText="Memuat lebih banyak...">
+        </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+    }
+</ion-content>

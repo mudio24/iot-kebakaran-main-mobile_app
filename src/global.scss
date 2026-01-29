@@ -1,0 +1,60 @@
+/*
+ * App Global CSS - IoT Sensor Kebakaran
+ * ----------------------------------------------------------------------------
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Dark Mode - Always enabled */
+@import "@ionic/angular/css/palettes/dark.always.css";
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* --- RESET & BASE STYLES --- */
+:root {
+    --ion-font-family: 'Plus Jakarta Sans', sans-serif;
+
+    /* Primary Colors */
+    --ion-color-primary: #6366f1;
+    --ion-color-primary-rgb: 99, 102, 241;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-shade: #575ac4;
+    --ion-color-primary-tint: #7375f2;
+
+    /* Status Colors */
+    --ion-color-success: #10b981;
+    --ion-color-danger: #ef4444;
+    --ion-color-warning: #f59e0b;
+
+    /* Backgrounds */
+    --ion-background-color: #0f172a;
+    --ion-item-background: #1e293b;
+    --ion-card-background: #1e293b;
+}
+
+/* Fix scrolling globally */
+html,
+body {
+    height: 100%;
+}
+
+/* Make ion-content scrollable by default */
+ion-content {
+    --padding-bottom: 80px;
+    /* Space for tabs */
+}

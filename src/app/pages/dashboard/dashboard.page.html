@@ -1,0 +1,78 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Dasbor Pemantauan</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="content-wrapper">
+    <!-- Status Card -->
+    <div class="status-card" [class.danger]="!isSafe" [class.safe]="isSafe">
+      <div class="status-icon">
+        <ion-icon [name]="isSafe ? 'shield-checkmark' : 'flame'"></ion-icon>
+      </div>
+      <div class="status-info">
+        <h2>{{ sensorData?.status || 'Memuat...' }}</h2>
+        <p>{{ isSafe ? 'Kondisi Aman Terkendali' : '⚠️ BAHAYA KEBAKARAN DETEKSI!' }}</p>
+      </div>
+    </div>
+
+    <!-- Grid Stats -->
+    <div class="stats-grid">
+      <div class="stat-item">
+        <ion-icon name="thermometer-outline" color="warning"></ion-icon>
+        <span>Api</span>
+        <strong>{{ formatFlameStatus(sensorData?.suhu) }}</strong>
+      </div>
+      <div class="stat-item">
+        <ion-icon name="location-outline" color="primary"></ion-icon>
+        <span>Lokasi</span>
+        <strong>{{ sensorData?.lokasi || '-' }}</strong>
+      </div>
+      <div class="stat-item">
+        <ion-icon name="time-outline" color="medium"></ion-icon>
+        <span>Waktu</span>
+        <strong>{{ formatDate(sensorData?.waktu) }}</strong>
+      </div>
+      <div class="stat-item">
+        <ion-icon name="wifi-outline" [color]="isOnline ? 'success' : 'medium'"></ion-icon>
+        <span>Koneksi</span>
+        <strong>{{ isOnline ? 'Online' : 'Offline' }}</strong>
+      </div>
+    </div>
+
+    <!-- DUMMY CONTENT TO FORCE SCROLL -->
+    <div class="section-title">Informasi & Tips</div>
+
+    <div class="info-card">
+      <h3>🔥 Prosedur Darurat</h3>
+      <p>Jika alarm berbunyi, segera evakuasi ruangan dan hubungi pemadam kebakaran.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🛡️ Perawatan Sensor</h3>
+      <p>Pastikan sensor tidak tertutup debu atau benda lain yang menghalangi deteksi.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>📱 Indikator Aplikasi</h3>
+      <p>Status "AMAN" berarti tidak ada api terdeteksi. Status "BAHAYA" berarti sensor mendeteksi api.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>📡 Konektivitas</h3>
+      <p>Pastikan perangkat ESP8266 terhubung ke WiFi yang stabil untuk pengiriman data real-time.</p>
+    </div>
+
+    <div class="spacer" style="height: 100px;"></div>
+  </div>
+</ion-content>

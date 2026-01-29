@@ -1,0 +1,100 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar>
+        <ion-title>
+            <ion-icon name="information-circle" class="header-icon"></ion-icon>
+            Tentang Aplikasi
+        </ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-bottom">
+    <div class="about-container">
+        <!-- App Logo & Info -->
+        <div class="app-header">
+            <div class="app-icon">
+                <ion-icon name="flame"></ion-icon>
+            </div>
+            <h1 class="app-name">{{ appName }}</h1>
+            <p class="app-version">Versi {{ appVersion }}</p>
+        </div>
+
+        <!-- Description Card -->
+        <ion-card class="info-card">
+            <ion-card-content>
+                <p class="description">
+                    Aplikasi monitoring IoT untuk mendeteksi potensi kebakaran secara realtime.
+                    Aplikasi ini terhubung dengan sensor kebakaran berbasis ESP8266/ESP32
+                    untuk memberikan peringatan dini kepada pengguna.
+                </p>
+            </ion-card-content>
+        </ion-card>
+
+        <!-- Features Section -->
+        <div class="section-header">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <span>Fitur Utama</span>
+        </div>
+
+        <ion-card class="features-card">
+            <ion-card-content>
+                <ion-list lines="none">
+                    @for (feature of features; track feature.title) {
+                    <ion-item>
+                        <div class="feature-icon" slot="start">
+                            <ion-icon [name]="feature.icon"></ion-icon>
+                        </div>
+                        <ion-label>
+                            <h3>{{ feature.title }}</h3>
+                            <p>{{ feature.description }}</p>
+                        </ion-label>
+                    </ion-item>
+                    }
+                </ion-list>
+            </ion-card-content>
+        </ion-card>
+
+        <!-- Tech Stack Section -->
+        <div class="section-header">
+            <ion-icon name="code"></ion-icon>
+            <span>Teknologi</span>
+        </div>
+
+        <ion-card class="tech-card">
+            <ion-card-content>
+                <div class="tech-chips">
+                    @for (tech of techStack; track tech.name) {
+                    <ion-chip [style.--background]="tech.color + '20'" [style.--color]="tech.color">
+                        {{ tech.name }}
+                    </ion-chip>
+                    }
+                </div>
+            </ion-card-content>
+        </ion-card>
+
+        <!-- Team Section -->
+        <div class="section-header">
+            <ion-icon name="people"></ion-icon>
+            <span>Tim Pengembang</span>
+        </div>
+
+        <ion-card class="team-card">
+            <ion-card-content>
+                <div class="team-info">
+                    <div class="team-icon">
+                        <ion-icon name="people"></ion-icon>
+                    </div>
+                    <div class="team-details">
+                        <h3>{{ teamName }}</h3>
+                        <p>Proyek IoT Sensor Kebakaran</p>
+                    </div>
+                </div>
+            </ion-card-content>
+        </ion-card>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 {{ teamName }}</p>
+            <p>Dibuat dengan ❤️ menggunakan Ionic & Angular</p>
+        </div>
+    </div>
+</ion-content>

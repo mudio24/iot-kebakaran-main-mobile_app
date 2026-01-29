@@ -1,0 +1,45 @@
+// Tabs Page Styles
+
+ion-tab-bar {
+    --background: linear-gradient(180deg, #16213e 0%, #1a1a2e 100%);
+    --border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 4px 0 8px;
+    height: 64px;
+}
+
+ion-tab-button {
+    --color: rgba(255, 255, 255, 0.5);
+    --color-selected: #667eea;
+    --padding-bottom: 4px;
+    --padding-top: 8px;
+
+    ion-icon {
+        font-size: 24px;
+        margin-bottom: 2px;
+    }
+
+    ion-label {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+    &.tab-selected {
+        ion-icon {
+            color: #667eea;
+        }
+
+        ion-label {
+            color: #667eea;
+        }
+    }
+}
+
+// iOS safe area
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    ion-tab-bar {
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
+        height: calc(64px + env(safe-area-inset-bottom));
+    }
+}
